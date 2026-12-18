@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "droprfid": {
+      "type": "http",
+      "url": "https://www.droprfid.com/api/v1/public/mcp",
+      "bearer_token_env_var": "DROP_RFID_API_KEY"
+    }
+  }
+}

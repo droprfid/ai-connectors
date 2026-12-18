@@ -1,0 +1,107 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "droprfid",
+  "version": "0.1.0",
+  "description": "Look up RFID tags and barcodes, browse SKUs, and check recent DropRFID scans.",
+  "author": {
+    "name": "DropRFID",
+    "url": "https://www.droprfid.com"
+  },
+  "homepage": "https://www.droprfid.com/en/docs/mcp",
+  "repository": "https://github.com/droprfid/ai-connectors",
+  "license": "MIT",
+  "keywords": [
+    "rfid",
+    "inventory",
+    "barcode",
+    "sku",
+    "scanning"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "DropRFID",
+        "shortDescription": "Check scans, SKUs and tags",
+        "longDescription": "Review your team's latest RFID scans with the status and tag count for each session. Browse your DropRFID catalog or identify a product from a barcode or RFID tag. These tools only read data from the connected organization.",
+        "category": "Business & Operations",
+        "capabilities": [
+          "Read"
+        ],
+        "websiteURL": "https://www.droprfid.com/en/docs/mcp",
+        "supportURL": "https://www.droprfid.com/en/contact-us",
+        "privacyPolicyURL": "https://www.droprfid.com/en/privacy",
+        "termsOfServiceURL": "https://www.droprfid.com/en/terms",
+        "logo": "./assets/icon.png",
+        "composerIcon": "./assets/icon.png",
+        "defaultPrompt": [
+          "How many tags did we scan in each of our last three sessions?",
+          "Show our five newest SKUs and their barcodes.",
+          "Which product matches the barcode 0012345678905?"
+        ],
+        "developerName": "DropRFID",
+        "brandColor": "#1967D2",
+        "brandColorDark": "#4285F4"
+      },
+      "review": {
+        "prompts": [
+          "How many tags did we scan in each of our last three sessions?",
+          "Show the next two products from that catalog.",
+          "Which product matches the barcode 0012345678905?"
+        ],
+        "commerce": false,
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Use a demo organization with at least three scan sessions with different tag counts.",
+              "prompt": "Which of our last three scans recorded the most tags? Show the counts and status for all three.",
+              "tools_triggered": "list_recent_sessions",
+              "expected_behavior": "Request limit 3. Identify each session by name or ID, give its status and rfid_count, and pick the maximum from those three results."
+            },
+            {
+              "description": "Use a demo catalog containing at least four SKUs, including an item without a barcode.",
+              "prompt": "List the four newest SKUs, their product names and any barcodes.",
+              "tools_triggered": "list_skus",
+              "expected_behavior": "Request limit 4. Show the returned SKU codes and titles in order. Copy available barcodes as strings and mark missing values without inventing codes."
+            },
+            {
+              "description": "Use a stable demo catalog with at least four SKUs. Check pagination in a single conversation.",
+              "prompt": "Show the first two products in our catalog, then fetch two more. Keep the pages separate.",
+              "tools_triggered": "list_skus",
+              "expected_behavior": "Call list_skus twice with limit 2. Use the first response's next_cursor as cursor for the second call. Show each pair of SKU codes and titles on its own page."
+            },
+            {
+              "description": "Assign the sample barcode 0012345678905 to one product in the demo organization.",
+              "prompt": "Which product matches the barcode 0012345678905?",
+              "tools_triggered": "lookup_tag",
+              "expected_behavior": "Send code as the exact string 0012345678905. Report the matched sku_code and product_title from the response."
+            },
+            {
+              "description": "Map the synthetic EPC 3034257BF7194E4000000001 to a product with a color and size in the demo organization.",
+              "prompt": "We scanned tag 3034257BF7194E4000000001. Which SKU, color and size did we pick up?",
+              "tools_triggered": "lookup_tag",
+              "expected_behavior": "Pass the full EPC as code. Return the SKU code, color and size supported by the match, without inferring an order or stock quantity."
+            }
+          ],
+          "negative": [
+            {
+              "description": "Catalog writes are unsupported. Explain the read-only limit without calling any tool or claiming success.",
+              "prompt": "Change the barcode on SKU BLUE-M to 0012345678905."
+            },
+            {
+              "description": "The plugin cannot control hardware. Explain that someone must start the scan on their scanner. Do not call a tool.",
+              "prompt": "Start an outbound scan on the warehouse handheld."
+            },
+            {
+              "description": "No tag or barcode was supplied. Request the code before looking up a product. Do not call a tool or guess the match.",
+              "prompt": "Which product goes with the tag I'm holding?"
+            }
+          ]
+        }
+      },
+      "publication": {
+        "countries": [],
+        "release_notes": "Initial release with read-only scan history, paginated SKU browsing, and RFID tag and barcode lookup."
+      }
+    }
+  }
+}

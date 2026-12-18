@@ -1,0 +1,44 @@
+{
+  "name": "droprfid",
+  "version": "0.1.0",
+  "description": "Look up RFID tags and barcodes, browse SKUs, and check recent DropRFID scans.",
+  "author": {
+    "name": "DropRFID",
+    "url": "https://www.droprfid.com"
+  },
+  "homepage": "https://www.droprfid.com/en/docs/mcp",
+  "repository": "https://github.com/droprfid/ai-connectors",
+  "license": "MIT",
+  "keywords": [
+    "rfid",
+    "inventory",
+    "barcode",
+    "sku",
+    "scanning"
+  ],
+  "interface": {
+    "displayName": "DropRFID",
+    "shortDescription": "Check scans, SKUs and tags",
+    "longDescription": "Review your team's latest RFID scans with the status and tag count for each session. Browse your DropRFID catalog or identify a product from a barcode or RFID tag. These tools only read data from the connected organization.",
+    "category": "Business & Operations",
+    "capabilities": [
+      "Read"
+    ],
+    "websiteURL": "https://www.droprfid.com/en/docs/mcp",
+    "supportURL": "https://www.droprfid.com/en/contact-us",
+    "privacyPolicyURL": "https://www.droprfid.com/en/privacy",
+    "termsOfServiceURL": "https://www.droprfid.com/en/terms",
+    "logo": "./assets/icon.png",
+    "composerIcon": "./assets/icon.png",
+    "defaultPrompt": [
+      "How many tags did we scan in each of our last three sessions?",
+      "Show our five newest SKUs and their barcodes.",
+      "Which product matches the barcode 0012345678905?"
+    ],
+    "developerName": "DropRFID",
+    "brandColor": "#1967D2",
+    "brandColorDark": "#4285F4"
+  },
+  "skills": "./skills",
+  "mcpServers": "./codex-mcp.json"
+}

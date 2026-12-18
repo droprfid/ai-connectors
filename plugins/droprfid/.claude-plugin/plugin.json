@@ -1,0 +1,36 @@
+{
+  "name": "droprfid",
+  "displayName": "DropRFID",
+  "version": "0.1.0",
+  "description": "Read recent scan sessions, browse your SKU catalog, and match an RFID tag or barcode to a product in DropRFID.",
+  "author": {
+    "name": "DropRFID",
+    "url": "https://www.droprfid.com"
+  },
+  "license": "MIT",
+  "repository": "https://github.com/droprfid/ai-connectors",
+  "homepage": "https://www.droprfid.com/en/docs/mcp",
+  "icon": "./assets/icon.png",
+  "documentationUrl": "https://github.com/droprfid/ai-connectors/tree/main/plugins/droprfid",
+  "supportUrl": "https://www.droprfid.com/en/contact-us",
+  "privacyPolicyUrl": "https://www.droprfid.com/en/privacy",
+  "termsOfServiceUrl": "https://www.droprfid.com/en/terms",
+  "userConfig": {
+    "api_key": {
+      "type": "string",
+      "title": "DropRFID API key",
+      "description": "Enter a dedicated organization API key from DropRFID. Paste only the key, without the Bearer prefix.",
+      "required": true,
+      "sensitive": true
+    }
+  },
+  "mcpServers": {
+    "droprfid": {
+      "type": "http",
+      "url": "https://www.droprfid.com/api/v1/public/mcp",
+      "headers": {
+        "Authorization": "Bearer ${user_config.api_key}"
+      }
+    }
+  }
+}

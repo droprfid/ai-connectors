@@ -1,0 +1,14 @@
+{
+  "name": "droprfid-plugins",
+  "description": "Plugins for working with DropRFID inventory and scan data.",
+  "owner": {
+    "name": "DropRFID"
+  },
+  "plugins": [
+    {
+      "name": "droprfid",
+      "source": "./plugins/droprfid",
+      "description": "Check scan counts, browse catalog SKUs, and identify RFID tags and barcodes in DropRFID."
+    }
+  ]
+}
